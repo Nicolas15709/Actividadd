@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Proyectos - Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --success-gradient: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+      --warning-gradient: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+      --danger-gradient: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+      --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      --border-radius: 12px;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .header-section {
+      background: var(--primary-gradient);
+      color: white;
+      padding: 3rem 0;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="1" fill="white" opacity="0.1"/><circle cx="10" cy="90" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-subtitle {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .stats-card {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: var(--card-shadow);
+      border: none;
+      margin-bottom: 1rem;
+      transition: transform 0.3s ease;
+    }
+
+    .stats-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .stats-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .stats-label {
+      color: #6c757d;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .main-card {
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--card-shadow);
+      border: none;
+      overflow: hidden;
+    }
+
+    .card-header-custom {
+      background: linear-gradient(90deg, #f8f9fa 0%, #e9ecef 100%);
+      padding: 1.5rem;
+      border-bottom: 3px solid #667eea;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #2d3748;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-primary-custom {
+      background: var(--primary-gradient);
+      border: none;
+      padding: 0.75rem 2rem;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn-primary-custom:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+      background: var(--primary-gradient);
+    }
+
+    .table-container {
+      overflow-x: auto;
+    }
+
+    .table-custom {
+      margin: 0;
+    }
+
+    .table-custom thead th {
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      color: white;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      border: none;
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .table-custom tbody tr {
+      transition: all 0.3s ease;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .table-custom tbody tr:hover {
+      background: linear-gradient(90deg, #f7f9ff, #f1f5ff);
+      transform: scale(1.01);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .table-custom tbody td {
+      padding: 1rem;
+      vertical-align: middle;
+      font-size: 0.95rem;
+    }
+
+    .id-badge {
+      background: var(--primary-gradient);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-block;
+      min-width: 45px;
+      text-align: center;
+    }
+
+    .grupo-tag {
+      background: linear-gradient(135deg, #e6fffa, #b2f5ea);
+      color: #234e52;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border: 2px solid #81e6d9;
+    }
+
+    .titulo-cell {
+      font-weight: 600;
+      color: #2d3748;
+      max-width: 300px;
+    }
+
+    .calificacion-badge {
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      min-width: 60px;
+      text-align: center;
+      display: inline-block;
+    }
+
+    .calificacion-excelente {
+      background: var(--success-gradient);
+      color: white;
+    }
+
+    .calificacion-buena {
+      background: var(--warning-gradient);
+      color: white;
+    }
+
+    .calificacion-regular {
+      background: var(--danger-gradient);
+      color: white;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 0.25rem;
+      justify-content: center;
+    }
+
+    .action-buttons .btn {
+      padding: 0.375rem 0.5rem;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .action-buttons .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-primary:hover {
+      background: var(--primary-gradient);
+      border-color: transparent;
+    }
+
+    .btn-outline-danger:hover {
+      background: var(--danger-gradient);
+      border-color: transparent;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: #6c757d;
+    }
+
+    .empty-state i {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    .search-container {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    .search-input {
+      border-radius: 25px;
+      border: 2px solid #e2e8f0;
+      padding: 0.75rem 1rem 0.75rem 3rem;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+
+    .search-input:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #6c757d;
+      z-index: 5;
+    }
+
+    @media (max-width: 768px) {
+      .header-title {
+        font-size: 2rem;
+      }
+      
+      .stats-card {
+        margin-bottom: 1rem;
+      }
+      
+      .table-custom thead th,
+      .table-custom tbody td {
+        padding: 0.75rem 0.5rem;
+        font-size: 0.85rem;
+      }
+      
+      .grupo-tag {
+        padding: 0.25rem 0.75rem;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Section -->
+  <div class="header-section">
+    <div class="container">
+      <div class="header-content text-center">
+        <h1 class="header-title">
+          <i class="bi bi-kanban me-3"></i>
+          Sistema de Gestión de Proyectos
+        </h1>
+        <p class="header-subtitle">Panel de control y seguimiento de proyectos</p>
+      </div>
+
+  <!-- Modal de Confirmación para Eliminar -->
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title" id="deleteModalLabel">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            Confirmar Eliminación
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="text-center mb-3">
+            <i class="bi bi-trash3 text-danger" style="font-size: 3rem;"></i>
+          </div>
+          <p class="text-center mb-3">
+            ¿Está seguro de que desea eliminar el proyecto?
+          </p>
+          <div class="alert alert-warning">
+            <strong id="proyectoTitulo"></strong>
+          </div>
+          <p class="text-muted small">Esta acción no se puede deshacer.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="bi bi-x-circle me-1"></i>
+            Cancelar
+          </button>
+          <form id="deleteForm" method="POST" style="display: inline;">
+            <input type="hidden" name="_method" value="DELETE">
+            <button type="submit" class="btn btn-danger">
+              <i class="bi bi-trash3 me-1"></i>
+              Eliminar Proyecto
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+      <div class="col-md-4">
+        <div class="stats-card">
+          <div class="stats-number text-primary" id="totalProyectos"><%= proyectos.length %></div>
+          <div class="stats-label">Total Proyectos</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stats-card">
+          <div class="stats-number text-success" id="promedioCalif">
+            <%= proyectos.length > 0 ? (proyectos.reduce((sum, p) => sum + parseFloat(p.calificacion), 0) / proyectos.length).toFixed(1) : '0.0' %>
+          </div>
+          <div class="stats-label">Promedio General</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stats-card">
+          <div class="stats-number text-warning" id="gruposUnicos">
+            <%= [...new Set(proyectos.map(p => p.grupo))].length %>
+          </div>
+          <div class="stats-label">Grupos Activos</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Card -->
+    <div class="main-card">
+      <div class="card-header-custom">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+          <h2 class="card-title">
+            <i class="bi bi-list-ul"></i>
+            Lista de Proyectos
+          </h2>
+          <a href="/nuevo" class="btn btn-primary-custom">
+            <i class="bi bi-plus-circle-fill me-2"></i>
+            Agregar Nuevo Proyecto
+          </a>
+        </div>
+      </div>
+
+      <div class="card-body p-0">
+        <% if (proyectos.length > 0) { %>
+          <!-- Search Bar -->
+          <div class="p-3">
+            <div class="search-container">
+              <i class="bi bi-search search-icon"></i>
+              <input 
+                type="text" 
+                class="form-control search-input" 
+                id="searchInput"
+                placeholder="Buscar por grupo, título o calificación...">
+            </div>
+          </div>
+
+          <!-- Projects Table -->
+          <div class="table-container">
+            <table class="table table-custom">
+              <thead>
+                <tr>
+                  <th width="80">
+                    <i class="bi bi-hash me-1"></i>ID
+                  </th>
+                  <th>
+                    <i class="bi bi-people-fill me-1"></i>Grupo
+                  </th>
+                  <th>
+                    <i class="bi bi-journal-text me-1"></i>Título del Proyecto
+                  </th>
+                  <th width="150">
+                    <i class="bi bi-star-fill me-1"></i>Calificación
+                  </th>
+                  <th width="120">
+                    <i class="bi bi-gear-fill me-1"></i>Acciones
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="projectsTableBody">
+                <% proyectos.forEach(proyecto => { %>
+                  <tr class="project-row" 
+                      data-grupo="<%= proyecto.grupo.toLowerCase() %>"
+                      data-titulo="<%= proyecto.titulo.toLowerCase() %>"
+                      data-calificacion="<%= proyecto.calificacion %>">
+                    <td>
+                      <span class="id-badge">#<%= proyecto.id %></span>
+                    </td>
+                    <td>
+                      <span class="grupo-tag">
+                        <i class="bi bi-people me-2"></i>
+                        <%= proyecto.grupo %>
+                      </span>
+                    </td>
+                    <td class="titulo-cell">
+                      <div class="d-flex align-items-center">
+                        <i class="bi bi-folder2-open text-primary me-2"></i>
+                        <span><%= proyecto.titulo %></span>
+                      </div>
+                    </td>
+                    <td>
+                      <span class="calificacion-badge <%= 
+                        parseFloat(proyecto.calificacion) >= 8 ? 'calificacion-excelente' : 
+                        parseFloat(proyecto.calificacion) >= 6 ? 'calificacion-buena' : 
+                        'calificacion-regular' %>">
+                        <i class="bi bi-star-fill me-1"></i>
+                        <%= proyecto.calificacion %>
+                      </span>
+                    </td>
+                    <td>
+                      <div class="action-buttons">
+                        <a href="/editar/<%= proyecto.id %>" 
+                           class="btn btn-sm btn-outline-primary me-1" 
+                           title="Editar proyecto">
+                          <i class="bi bi-pencil-square"></i>
+                        </a>
+                        <button type="button" 
+                                class="btn btn-sm btn-outline-danger" 
+                                onclick="confirmarEliminar(<%= proyecto.id %>, '<%= proyecto.titulo %>')"
+                                title="Eliminar proyecto">
+                          <i class="bi bi-trash3"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } else { %>
+          <!-- Empty State -->
+          <div class="empty-state">
+            <i class="bi bi-folder-x"></i>
+            <h3>No hay proyectos registrados</h3>
+            <p>Comience agregando su primer proyecto al sistema</p>
+            <a href="/nuevo" class="btn btn-primary-custom btn-lg mt-3">
+              <i class="bi bi-plus-circle-fill me-2"></i>
+              Crear Primer Proyecto
+            </a>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Search functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const searchInput = document.getElementById('searchInput');
+      const projectRows = document.querySelectorAll('.project-row');
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function() {
+          const searchTerm = this.value.toLowerCase();
+          
+          projectRows.forEach(row => {
+            const grupo = row.dataset.grupo;
+            const titulo = row.dataset.titulo;
+            const calificacion = row.dataset.calificacion;
+            
+            const matches = grupo.includes(searchTerm) || 
+                           titulo.includes(searchTerm) || 
+                           calificacion.includes(searchTerm);
+            
+            row.style.display = matches ? '' : 'none';
+          });
+        });
+      }
+    });
+
+    // Animate stats on load
+    function animateNumber(element, finalNumber, duration = 1000) {
+      let startNumber = 0;
+      const increment = finalNumber / (duration / 16);
+      
+      const timer = setInterval(() => {
+        startNumber += increment;
+        if (startNumber >= finalNumber) {
+          element.textContent = finalNumber;
+          clearInterval(timer);
+        } else {
+          element.textContent = Math.floor(startNumber);
+        }
+      }, 16);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const totalElement = document.getElementById('totalProyectos');
+      const gruposElement = document.getElementById('gruposUnicos');
+      
+      if (totalElement) {
+        const total = parseInt(totalElement.textContent);
+        totalElement.textContent = '0';
+        animateNumber(totalElement, total);
+      }
+      
+      if (gruposElement) {
+        const grupos = parseInt(gruposElement.textContent);
+        gruposElement.textContent = '0';
+        setTimeout(() => animateNumber(gruposElement, grupos), 200);
+      }
+    });
+
+    // Función para confirmar eliminación
+    function confirmarEliminar(id, titulo) {
+      const modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+      const form = document.getElementById('deleteForm');
+      const tituloElement = document.getElementById('proyectoTitulo');
+      
+      // Configurar el formulario y el título
+      form.action = `/eliminar/${id}`;
+      tituloElement.textContent = titulo;
+      
+      // Mostrar el modal
+      modal.show();
+    }
+  </script>
+</body>
+</html>

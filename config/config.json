@@ -1,0 +1,23 @@
+{
+  "development": {
+    "username": "root",
+    "password": "123456",
+    "database": "actividadd_db",
+    "host": "127.0.0.1",
+    "dialect": "mysql"
+  },
+  "test": {
+    "username": "root",
+    "password": "TU_PASSWORD",
+    "database": "actividadd_test",
+    "host": "127.0.0.1",
+    "dialect": "mysql"
+  },
+  "production": {
+    "username": "root",
+    "password": "TU_PASSWORD",
+    "database": "actividadd_prod",
+    "host": "127.0.0.1",
+    "dialect": "mysql"
+  }
+}

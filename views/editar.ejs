@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar Proyecto - Sistema de Gestión</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --warning-gradient: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+      --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      --border-radius: 12px;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .main-container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--card-shadow);
+      border: none;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: var(--warning-gradient);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      border: none;
+    }
+
+    .card-header h1 {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 600;
+    }
+
+    .card-header .subtitle {
+      margin-top: 0.5rem;
+      opacity: 0.9;
+      font-size: 1rem;
+    }
+
+    .card-body {
+      padding: 2.5rem;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .form-control, .form-range {
+      border-radius: 8px;
+      border: 2px solid #e2e8f0;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      border-color: #ed8936;
+      box-shadow: 0 0 0 0.2rem rgba(237, 137, 54, 0.25);
+    }
+
+    .form-range {
+      padding: 0;
+      height: 6px;
+      background: #e2e8f0;
+    }
+
+    .form-range::-webkit-slider-thumb {
+      background: var(--warning-gradient);
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+    }
+
+    .range-container {
+      position: relative;
+    }
+
+    .range-output {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      background: var(--warning-gradient);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      min-width: 50px;
+      text-align: center;
+    }
+
+    .range-output::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      right: 50%;
+      transform: translateX(50%);
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 6px solid #dd6b20;
+    }
+
+    .btn {
+      padding: 0.75rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-warning-custom {
+      background: var(--warning-gradient);
+      color: white;
+      box-shadow: 0 4px 15px rgba(237, 137, 54, 0.3);
+    }
+
+    .btn-warning-custom:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(237, 137, 54, 0.4);
+      color: white;
+    }
+
+    .btn-outline-secondary {
+      border: 2px solid #cbd5e0;
+      color: #4a5568;
+      background: white;
+    }
+
+    .btn-outline-secondary:hover {
+      background: #f7fafc;
+      border-color: #a0aec0;
+      color: #2d3748;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-danger {
+      border: 2px solid #f56565;
+      color: #c53030;
+      background: white;
+    }
+
+    .btn-outline-danger:hover {
+      background: #fed7d7;
+      border-color: #e53e3e;
+      color: #c53030;
+      transform: translateY(-1px);
+    }
+
+    .button-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .breadcrumb-nav {
+      margin-bottom: 2rem;
+    }
+
+    .breadcrumb {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: var(--border-radius);
+      padding: 1rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .breadcrumb-item a {
+      color: #ed8936;
+      text-decoration: none;
+    }
+
+    .breadcrumb-item.active {
+      color: #4a5568;
+    }
+
+    .project-info-card {
+      background: linear-gradient(135deg, #fff5f0, #fed7cc);
+      border: 2px solid #ed8936;
+      border-radius: var(--border-radius);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .project-id {
+      background: var(--warning-gradient);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    @media (max-width: 576px) {
+      .main-container {
+        padding: 1rem;
+      }
+      
+      .card-header, .card-body {
+        padding: 1.5rem;
+      }
+      
+      .button-group {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-container">
+    <!-- Breadcrumb Navigation -->
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item">
+          <a href="/"><i class="bi bi-house-door"></i> Inicio</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+          <i class="bi bi-pencil-square"></i> Editar Proyecto
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Project Info Card -->
+    <div class="project-info-card">
+      <div class="d-flex align-items-center justify-content-between flex-wrap">
+        <div>
+          <h5 class="mb-1">
+            <i class="bi bi-info-circle text-warning me-2"></i>
+            Editando Proyecto
+          </h5>
+          <p class="mb-0 text-muted">Modifique los campos necesarios y guarde los cambios</p>
+        </div>
+        <span class="project-id">ID: #<%= proyecto.id %></span>
+      </div>
+    </div>
+
+    <!-- Main Card -->
+    <div class="card">
+      <div class="card-header">
+        <h1><i class="bi bi-pencil-square me-3"></i>Editar Proyecto</h1>
+        <p class="subtitle">Actualice la información del proyecto seleccionado</p>
+      </div>
+      
+      <div class="card-body">
+        <form method="POST" action="/editar/<%= proyecto.id %>" novalidate>
+          <!-- Grupo Field -->
+          <div class="mb-4">
+            <label class="form-label" for="grupo">
+              <i class="bi bi-people-fill text-warning"></i>
+              Grupo de Trabajo
+            </label>
+            <input 
+              type="text" 
+              name="grupo" 
+              id="grupo"
+              class="form-control" 
+              value="<%= proyecto.grupo %>"
+              placeholder="Ej: Grupo Alpha, Equipo Beta..."
+              required>
+            <div class="invalid-feedback">
+              Por favor, ingrese el nombre del grupo.
+            </div>
+          </div>
+
+          <!-- Título Field -->
+          <div class="mb-4">
+            <label class="form-label" for="titulo">
+              <i class="bi bi-journal-text text-warning"></i>
+              Título del Proyecto
+            </label>
+            <input 
+              type="text" 
+              name="titulo" 
+              id="titulo"
+              class="form-control" 
+              value="<%= proyecto.titulo %>"
+              placeholder="Ingrese el título descriptivo del proyecto..."
+              required>
+            <div class="invalid-feedback">
+              Por favor, ingrese el título del proyecto.
+            </div>
+          </div>
+
+          <!-- Calificación Field -->
+          <div class="mb-4">
+            <label class="form-label" for="calificacion">
+              <i class="bi bi-star-fill text-warning"></i>
+              Calificación
+            </label>
+            <div class="range-container">
+              <input 
+                type="range" 
+                class="form-range" 
+                name="calificacion" 
+                id="calificacion"
+                min="1" 
+                max="10" 
+                step="0.5" 
+                value="<%= proyecto.calificacion %>"
+                oninput="updateRangeOutput(this)">
+              <output class="range-output" id="calificacionOutput"><%= proyecto.calificacion %></output>
+            </div>
+            <div class="d-flex justify-content-between text-muted small mt-2">
+              <span>1.0 (Mínimo)</span>
+              <span>10.0 (Excelente)</span>
+            </div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="button-group">
+            <button type="submit" class="btn btn-warning-custom btn-lg">
+              <i class="bi bi-check-circle-fill me-2"></i>
+              Actualizar Proyecto
+            </button>
+            <a href="/" class="btn btn-outline-secondary btn-lg">
+              <i class="bi bi-arrow-left me-2"></i>
+              Cancelar
+            </a>
+            <button type="button" 
+                    class="btn btn-outline-danger btn-lg"
+                    onclick="confirmarEliminar(<%= proyecto.id %>, '<%= proyecto.titulo %>')">
+              <i class="bi bi-trash3 me-2"></i>
+              Eliminar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmación para Eliminar -->
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title" id="deleteModalLabel">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            Confirmar Eliminación
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="text-center mb-3">
+            <i class="bi bi-trash3 text-danger" style="font-size: 3rem;"></i>
+          </div>
+          <p class="text-center mb-3">
+            ¿Está seguro de que desea eliminar este proyecto?
+          </p>
+          <div class="alert alert-warning">
+            <strong><%= proyecto.titulo %></strong>
+          </div>
+          <p class="text-muted small">Esta acción no se puede deshacer.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="bi bi-x-circle me-1"></i>
+            Cancelar
+          </button>
+          <form action="/eliminar/<%= proyecto.id %>" method="POST" style="display: inline;">
+            <input type="hidden" name="_method" value="DELETE">
+            <button type="submit" class="btn btn-danger">
+              <i class="bi bi-trash3 me-1"></i>
+              Eliminar Proyecto
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function updateRangeOutput(range) {
+      const output = document.getElementById('calificacionOutput');
+      output.textContent = range.value;
+      
+      // Update position based on range value
+      const percent = ((range.value - range.min) / (range.max - range.min)) * 100;
+      output.style.right = `${100 - percent}%`;
+      output.style.transform = 'translateX(50%)';
+    }
+
+    // Form validation
+    document.querySelector('form').addEventListener('submit', function(e) {
+      if (!this.checkValidity()) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      this.classList.add('was-validated');
+    });
+
+    // Initialize range output position
+    document.addEventListener('DOMContentLoaded', function() {
+      const range = document.getElementById('calificacion');
+      updateRangeOutput(range);
+    });
+
+    // Función para confirmar eliminación
+    function confirmarEliminar(id, titulo) {
+      const modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+      modal.show();
+    }
+  </script>
+</body>
+</html>
